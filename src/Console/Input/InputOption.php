@@ -12,7 +12,7 @@ use Symfony\Component\Console\Completion\{
 class InputOption extends \Symfony\Component\Console\Input\InputOption
 {
     /**
-     * @param string|array<mixed>|null $shortcut
+     * @param string|array<string>|null $shortcut
      * @param string|bool|int|float|array<mixed>|null $default
      * @param array<mixed>|Closure(CompletionInput,CompletionSuggestions):list<string|Suggestion> $suggestedValues
      */

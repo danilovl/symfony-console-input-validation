@@ -18,25 +18,28 @@ class TestCommand extends Command
     protected function configure(): void
     {
         $this->setName(self::COMMAND_NAME);
+        $inputOptionValidation = new InputOptionValidation(
+            'type',
+            null,
+            InputOption::VALUE_REQUIRED,
+            'Encryption type.',
+            null,
+            ['encrypt', 'decrypt'],
+            static function (string $value): void {
+                if (empty($value)) {
+                    return;
+                }
+
+                if (!in_array($value, ['encrypt', 'decrypt'])) {
+                    $message = sprintf('"%s" is not a valid type.', $value);
+
+                    throw new InvalidOptionException($message);
+                }
+            }
+        );
 
         $this->getDefinition()->addOption(
-            new InputOptionValidation(
-                'type',
-                null,
-                InputOption::VALUE_REQUIRED,
-                'Encryption type.',
-                null,
-                ['encrypt', 'decrypt'],
-                static function (string $value): void {
-                    if (empty($value)) {
-                        return;
-                    }
-
-                    if (!in_array($value, ['encrypt', 'decrypt'])) {
-                        throw new InvalidOptionException(sprintf('"%s" is not a valid type.', $value));
-                    }
-                }
-            )
+            $inputOptionValidation
         );
     }
 
