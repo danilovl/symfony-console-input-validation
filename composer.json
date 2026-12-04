@@ -28,7 +28,7 @@
         "phpunit/phpunit": "^12.5.6",
         "phpstan/phpstan": "^2.1.33",
         "friendsofphp/php-cs-fixer": "^3.92.5",
-        "danilovl/phpstan-rules": "^0.0.3",
+        "danilovl/phpstan-rules": "^0.0.5",
         "phpstan/extension-installer": "^1.4.3"
     },
     "scripts": {

@@ -53,10 +53,11 @@ class ApplicationTest extends TestCase
 
         $command = $application->find(TestCommand::COMMAND_NAME);
         $commandTester = new CommandTester($command);
-        $commandTester->execute([
+        $input = [
             'command' => $command->getName(),
             '--type' => 'no error'
-        ]);
+        ];
+        $commandTester->execute($input);
 
         $this->assertEquals(Command::SUCCESS, $commandTester->getStatusCode());
     }
